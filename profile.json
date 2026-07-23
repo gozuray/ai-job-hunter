@@ -1,0 +1,40 @@
+{
+  "name": "Ray Peratta",
+  "title": "AI Automation Engineer",
+  "summary": "AI Automation Engineer with 2+ years of experience in data analytics and automation. Passionate about building intelligent systems with LLMs and modern automation tools.",
+  "experience": [
+    {
+      "company": "Accenture",
+      "role": "Data Analyst",
+      "duration": "2022 - 2023",
+      "description": "Analyzed large datasets to derive actionable insights. Built automated dashboards and reports using Power BI and SQL. Collaborated with cross-functional teams to optimize business processes."
+    },
+    {
+      "company": "Conectys",
+      "role": "Data Analyst",
+      "duration": "2021 - 2022",
+      "description": "Performed data analysis and reporting for international clients. Developed automated data pipelines and visualizations to support decision-making."
+    }
+  ],
+  "skills": [
+    "Python",
+    "LangChain",
+    "n8n",
+    "SQL",
+    "Power BI",
+    "FastAPI",
+    "Docker"
+  ],
+  "education": {
+    "degree": "BSc Systems Engineering",
+    "institution": "Universidad Latinoamericana de Ciencia y Tecnologia",
+    "year": "2021"
+  },
+  "languages": [
+    {"language": "Spanish", "level": "Native"},
+    {"language": "English", "level": "C1"},
+    {"language": "Portuguese", "level": "B2"}
+  ],
+  "github": "https://github.com/gozuray",
+  "linkedin": "https://www.linkedin.com/in/rayperatta/"
+}
