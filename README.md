@@ -97,6 +97,51 @@ With a custom profile:
 python main.py --url "https://jobs.example.com/123" --profile my_profile.json
 ```
 
+## Example run
+
+*Representative example based on the included `profile.json` — actual output varies by model and posting.*
+
+```bash
+$ python main.py --url "https://www.linkedin.com/jobs/view/4128765309/"
+# → AI Engineer @ Nexa Labs — Lisbon (Hybrid): build LLM-powered products,
+#   multi-agent workflows, Python/FastAPI, LangChain/LangGraph.
+```
+
+**Fit analysis**
+
+```
+Score: 8/10
+Reasoning: Strong overlap on Python (2.5+ yrs), LLM-assisted automation,
+and data/AI operations at Accenture and Conectys. LangChain/FastAPI skills
+map directly to the requirements. Slight gap: no explicit production
+multi-agent deployment at scale listed on the profile.
+```
+
+**Tailored CV (excerpt)**
+
+```
+- Built Python automation tooling and LLM-assisted workflows at Accenture
+  that accelerated repetitive classification and reporting, reducing
+  handling time under tight SLA constraints.
+```
+
+**Cover letter (excerpt)**
+
+> When I saw Nexa Labs is hiring an AI Engineer to ship LLM-powered
+> products, it read like a description of the work I already love doing.
+> At Accenture I build Python tooling and LLM-assisted workflows that turn
+> high-volume, ambiguous classification work into fast, reliable
+> decisions — and before that, at Conectys, I spent two years validating
+> the training data that makes models trustworthy in the first place...
+
+## Design decisions
+
+- **LangGraph over a linear chain.** The pipeline isn't a straight pipe: the fit-analysis step is a decision point. LangGraph makes the state graph explicit — one `TypedDict` state object, typed nodes, and a conditional edge that routes to `END` or `cv_tailor`. Adding a node (e.g. "save results", "notify on Telegram") is a graph edit, not a rewrite of control flow.
+- **The `fit_score < 5` gate is a cost/quality trade-off.** CV tailoring and cover-letter writing are the two most expensive LLM calls in the pipeline. Spending them on a role the candidate shouldn't apply to produces a worse artifact *and* wastes tokens, so the pipeline short-circuits early on bad fits. The threshold is a single readable constant in `should_continue_after_fit`.
+- **OpenRouter free tier as the default model.** The default (`meta-llama/llama-3.1-8b-instruct:free`) makes a full run cost ~$0, which lowers the barrier for anyone cloning the repo. It's swappable via the `OPENROUTER_MODEL` env var — same code, better model, no refactor.
+- **`profile.json` as the single source of candidate truth.** Every agent reads the same structured profile instead of re-parsing a PDF or relying on prompt memory. Updating your CV data means editing one JSON file, and it keeps the system honest: the CV tailor is instructed to reframe, never invent.
+- **Separation of fetch and parse in the scraper.** `parse_job_html()` is a pure function over HTML, which makes the scraper testable offline against fixtures and keeps network I/O at the edges of the system.
+
 ## Configuration
 
 | Variable | Description | Default |
@@ -116,12 +161,27 @@ ai-job-hunter/
 ├── .env.example             # Environment template
 ├── .gitignore
 ├── README.md
-└── agents/
+├── conftest.py
+├── agents/
     ├── __init__.py
     ├── job_scraper.py       # Scraping agent
     ├── fit_analyzer.py      # Fit scoring agent
     ├── cv_tailor.py         # CV tailoring agent
     └── cover_letter.py      # Cover letter agent
+└── tests/                   # pytest suite (no API key or network needed)
+    ├── fixtures/
+    │   └── sample_job.html
+    ├── test_job_scraper.py
+    ├── test_fit_analyzer.py
+    ├── test_cv_tailor_cover_letter.py
+    └── test_main.py
+```
+
+## Running tests
+
+```bash
+pip install pytest
+pytest
 ```
 
 ## Tech Stack
