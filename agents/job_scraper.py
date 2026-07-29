@@ -25,28 +25,17 @@ def _extract_text(soup: BeautifulSoup, selectors: list[str]) -> str:
     return ""
 
 
-def scrape_job(url: str) -> JobData:
+def parse_job_html(html: str) -> JobData:
     """
-    Fetch a job posting from the given URL and extract structured fields.
+    Parse raw job-posting HTML and extract structured fields.
 
     Args:
-        url: URL of the job posting (LinkedIn, Indeed, or any job board).
+        html: Raw HTML of a job posting page.
 
     Returns:
         JobData dict with title, company, description, and requirements.
     """
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-        ),
-        "Accept-Language": "en-US,en;q=0.9",
-    }
-
-    response = httpx.get(url, headers=headers, follow_redirects=True, timeout=30)
-    response.raise_for_status()
-
-    soup = BeautifulSoup(response.text, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")
 
     # Try common selectors used by LinkedIn, Indeed, and generic job boards
     title = _extract_text(soup, [
@@ -87,6 +76,30 @@ def scrape_job(url: str) -> JobData:
         description=description or "No description found.",
         requirements=requirements or "No requirements found.",
     )
+
+
+def scrape_job(url: str) -> JobData:
+    """
+    Fetch a job posting from the given URL and extract structured fields.
+
+    Args:
+        url: URL of the job posting (LinkedIn, Indeed, or any job board).
+
+    Returns:
+        JobData dict with title, company, description, and requirements.
+    """
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+
+    response = httpx.get(url, headers=headers, follow_redirects=True, timeout=30)
+    response.raise_for_status()
+
+    return parse_job_html(response.text)
 
 
 def run(state: dict) -> dict:
