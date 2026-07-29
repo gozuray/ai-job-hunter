@@ -1,19 +1,21 @@
 {
   "name": "Ray Peratta",
   "title": "AI Automation Engineer",
-  "summary": "AI Automation Engineer with 2+ years of experience in data analytics and automation. Passionate about building intelligent systems with LLMs and modern automation tools.",
+  "summary": "AI Automation Engineer with 2.5+ years of experience in data analytics and AI operations. Passionate about building intelligent systems with LLMs and modern automation tools.",
   "experience": [
     {
-      "company": "Accenture",
+      "company": "Accenture Portugal",
       "role": "Data Analyst",
-      "duration": "2022 - 2023",
-      "description": "Analyzed large datasets to derive actionable insights. Built automated dashboards and reports using Power BI and SQL. Collaborated with cross-functional teams to optimize business processes."
+      "duration": "Oct 2025 - Present",
+      "location": "Lisbon, Portugal (on-site)",
+      "description": "Process high volumes of complex, multi-variable content policy cases for a major social media platform, maintaining consistent decision quality under tight SLA constraints. Build automation tooling (Python scripts, LLM-assisted workflows) to accelerate repetitive analysis, classification and reporting. Classify content across risk categories following structured decision frameworks for platform safety and regulatory compliance. Identify process bottlenecks and propose workflow improvements that reduce handling time and error rates."
     },
     {
       "company": "Conectys",
       "role": "Data Analyst",
-      "duration": "2021 - 2022",
-      "description": "Performed data analysis and reporting for international clients. Developed automated data pipelines and visualizations to support decision-making."
+      "duration": "Sep 2023 - May 2025",
+      "location": "Lisbon, Portugal (hybrid)",
+      "description": "Processed and validated large video datasets for AI training pipelines. Applied classification rules to improve model performance. Reviewed edge cases and ambiguous content to reduce model error. Ensured data integrity throughout annotation workflows. Operated internal tooling for dataset processing and QA."
     }
   ],
   "skills": [
